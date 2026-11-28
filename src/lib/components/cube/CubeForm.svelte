@@ -216,8 +216,11 @@
         vendorLink.url,
       );
 
-      if (price !== undefined) vendorLink.price = price;
-      if (availability !== undefined) vendorLink.available = availability;
+      $form.vendorLinks[index] = {
+        ...vendorLink,
+        price: price ?? vendorLink.price,
+        available: availability ?? vendorLink.available,
+      };
       state.status = "success";
     } catch (error) {
       state.status = "error";

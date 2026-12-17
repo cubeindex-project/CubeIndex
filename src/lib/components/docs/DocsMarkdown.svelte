@@ -1,6 +1,5 @@
 <script lang="ts">
-  import MarkdownIt from "markdown-it";
-  import type Token from "markdown-it/lib/token.mjs";
+  import MarkdownIt, { type Token } from "markdown-it";
   import { alert } from "@mdit/plugin-alert";
   import markdownItAnchor from "markdown-it-anchor";
   import { footnote } from "@mdit/plugin-footnote";

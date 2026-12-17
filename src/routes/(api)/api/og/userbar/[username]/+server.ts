@@ -104,29 +104,11 @@ export const GET = async ({ params, locals }) => {
             "ClashDisplay-Semibold, NotoSansSymbols-Regular, sans-serif",
           position: "relative",
           padding: "0 6px",
+          boxSizing: "border-box",
           borderRadius: "3px",
           overflow: "hidden",
         },
         children: [
-          {
-            type: "div",
-            props: {
-              style: {
-                position: "absolute",
-                right: "24px",
-                top: "-7px",
-                transform: "rotate(-6deg)",
-                fontSize: "28px",
-                letterSpacing: "-0.5px",
-                fontWeight: 700,
-                color: rgba(CX.primary ?? "#000", 0.25),
-                userSelect: "none",
-                pointerEvents: "none",
-                whiteSpace: "nowrap",
-              },
-              children: "CubeIndex",
-            },
-          },
           {
             type: "div",
             props: {
@@ -177,7 +159,6 @@ export const GET = async ({ params, locals }) => {
                 border: `1px solid ${rgba(CX.primary ?? "#000", 0.28)}`,
                 fontWeight: 700,
                 whiteSpace: "nowrap",
-                boxShadow: `0 0 0 1px ${rgba(CX.base100 ?? "#000", 0.35)} inset`,
               },
               children: "CubeIndex",
             },

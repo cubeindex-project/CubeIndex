@@ -1,5 +1,8 @@
 # CubeIndex
 
+> [!NOTE]
+> School limits how much time I can dedicate to this project, so new features may arrive slowly. I still review pull requests, so contributions are welcome and will be looked at.
+
 <p align="center">
   <img src=".github\images\CubeIndex-Pixel-Art.png" alt="CubeIndex Logo" width="160" />
 </p>

@@ -9,26 +9,26 @@
     normalizeReleaseDate,
     sizePattern,
     type CubeFormSchema,
-  } from "$lib/schemas/cubeForm.js";
+  } from "#lib/schemas/cubeForm.js";
   import { onMount, untrack } from "svelte";
   import SearchValues, {
     type SearchValue,
-  } from "$lib/components/ui/SearchValues.svelte";
-  import type { Tables } from "$lib/types/database.types";
-  import { getCurrencySymbol } from "$lib/utils/getCurrencySymbol";
+  } from "#lib/components/ui/SearchValues.svelte";
+  import type { Tables } from "#lib/types/database.types.ts";
+  import { getCurrencySymbol } from "#lib/utils/getCurrencySymbol.ts";
   import type {
     AutofillState,
     CubeDetailsAutofillResult,
-  } from "$lib/types/autofill.types";
-  import CubeDetailsAutofillDialog from "$lib/components/autofill/CubeDetailsAutofillDialog.svelte";
+  } from "#lib/types/autofill.types.ts";
+  import CubeDetailsAutofillDialog from "#lib/components/autofill/CubeDetailsAutofillDialog.svelte";
   import { goto } from "$app/navigation";
   import type { ResolvedPathname } from "$app/types";
   import FormField from "../form/FormField.svelte";
   import FormFooter from "../form/FormFooter.svelte";
   import FormHelpLink from "../form/FormHelpLink.svelte";
   import FormHeader from "../form/FormHeader.svelte";
-  import { fetchVendorOfferAutofill } from "$lib/api/autofill";
-  import { isValueOther, VALUE_OTHER } from "$lib/utils/isValueOther";
+  import { fetchVendorOfferAutofill } from "#lib/api/autofill.ts";
+  import { isValueOther, VALUE_OTHER } from "#lib/utils/isValueOther.ts";
 
   interface Props {
     cubes: Pick<
@@ -106,7 +106,7 @@
     { key: "sources", label: "Sources & notes" },
   ];
 
-  const cubeSubmissionManualPath = "/docs/submission-manual/cubes";
+  const cubeSubmissionManualPath = "/(docs)/docs/submission-manual/cubes";
 
   const {
     form,
@@ -129,10 +129,25 @@
       async onResult({ result, cancel }) {
         if (result.type === "redirect") {
           cancel();
-          await goto(result.location as ResolvedPathname, {
-            replaceState: true,
-            invalidateAll: true,
-          });
+          const destination = new URL(result.location, window.location.href);
+          if (destination.origin !== window.location.origin) {
+            window.location.href = destination.href;
+            return;
+          }
+
+          try {
+            await goto(
+              (destination.pathname +
+                destination.search +
+                destination.hash) as ResolvedPathname,
+              {
+                replace: true,
+                refreshAll: true,
+              },
+            );
+          } catch {
+            window.location.href = destination.href;
+          }
         }
       },
     },
@@ -331,7 +346,9 @@
                     id="cube-identity-heading"
                     class="flex items-center gap-2 text-xl font-semibold"
                   >
-                    <i class="fa-solid fa-cube text-primary" aria-hidden="true"
+                    <i
+                      class="fa-solid fa-cube text-primary"
+                      aria-hidden="true"
                     ></i>
                     Cube identity
                   </h2>
@@ -445,7 +462,9 @@
                           $form.otherBrand = "";
                         }}
                       >
-                        <i class="fa-solid fa-arrow-left" aria-hidden="true"
+                        <i
+                          class="fa-solid fa-arrow-left"
+                          aria-hidden="true"
                         ></i>
                         <span class="hidden sm:inline">Back</span>
                       </button>
@@ -494,7 +513,9 @@
                           $form.otherType = "";
                         }}
                       >
-                        <i class="fa-solid fa-arrow-left" aria-hidden="true"
+                        <i
+                          class="fa-solid fa-arrow-left"
+                          aria-hidden="true"
                         ></i>
                         <span class="hidden sm:inline">Back</span>
                       </button>
@@ -1033,9 +1054,7 @@
                                       class="fa-solid fa-triangle-exclamation"
                                       aria-hidden="true"
                                     ></i>
-                                    <span class="hidden xl:inline">
-                                      Error
-                                    </span>
+                                    <span class="hidden xl:inline">Error</span>
                                   {:else}
                                     <i
                                       class="fa-solid fa-wand-magic-sparkles"

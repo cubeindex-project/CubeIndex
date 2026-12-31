@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import { blur } from "svelte/transition";
   import { page } from "$app/state";
-  import { isValueOther } from "$lib/utils/isValueOther";
+  import { isValueOther } from "#lib/utils/isValueOther.ts";
 
   interface Props {
     reason: "Accept" | "Reject";
@@ -134,9 +134,11 @@
         disabled={isSubmitting || showSuccess}
       >
         {#if isSubmitting}
-          <span class="loading loading-spinner"></span>{reason}ing...
+          <span class="loading loading-spinner"></span>
+          {reason}ing...
         {:else if showSuccess}
-          <i class="fa-solid fa-check mr-2"></i>{reason}ed!
+          <i class="fa-solid fa-check mr-2"></i>
+          {reason}ed!
         {:else}
           {reason}
         {/if}

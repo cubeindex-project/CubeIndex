@@ -9,12 +9,12 @@
 </script>
 
 <script lang="ts">
-  import { formatDate } from "$lib/utils/formatDate";
+  import { formatDate } from "#lib/utils/formatDate.ts";
   import type { Snippet } from "svelte";
   import SubmissionStatusManager from "./SubmissionStatusManager.svelte";
   import type { ResolvedPathname } from "$app/types";
-  import { getSubmissionStatusBadgeColor } from "$lib/utils/getSubmissionStatusBadgeColor";
-  import type { Enums } from "$lib/types/database.types";
+  import { getSubmissionStatusBadgeColor } from "#lib/utils/getSubmissionStatusBadgeColor.ts";
+  import type { Enums } from "#lib/types/database.types.ts";
   import StaffNote from "../submission/StaffNote.svelte";
 
   /**
@@ -49,9 +49,9 @@
       </p>
       <h1 class="font-clash text-3xl font-semibold">{submission.name}</h1>
     </div>
-    <span class="badge {getSubmissionStatusBadgeColor(submission.status)}"
-      >{submission.status}</span
-    >
+    <span class="badge {getSubmissionStatusBadgeColor(submission.status)}">
+      {submission.status}
+    </span>
   </header>
 
   <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">

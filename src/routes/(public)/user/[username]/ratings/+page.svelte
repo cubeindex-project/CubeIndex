@@ -1,8 +1,8 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import ExplorePage from "$lib/components/explore/ExplorePage.svelte";
-  import UserExploreHeader from "$lib/components/explore/UserExploreHeader.svelte";
-  import UserRatingCard from "$lib/components/rating/UserRatingCard.svelte";
+  import ExplorePage from "#lib/components/explore/ExplorePage.svelte";
+  import UserExploreHeader from "#lib/components/explore/UserExploreHeader.svelte";
+  import UserRatingCard from "#lib/components/rating/UserRatingCard.svelte";
   import {
     createParser,
     parseAsInteger,
@@ -169,7 +169,7 @@
   {/snippet}
   {#snippet noResultsAction()}
     {#if total === 0 && user?.id === profile.user_id}
-      <a href={resolve("/explore/cubes")} class="btn btn-primary">
+      <a href={resolve("explore/cubes")} class="btn btn-primary">
         Browse cubes to rate
         <i class="fa-solid fa-arrow-right"></i>
       </a>

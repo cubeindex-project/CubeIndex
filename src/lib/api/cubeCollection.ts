@@ -2,9 +2,9 @@ import {
   cubeCollectionDeleteSchema,
   cubeCollectionUpsertSchema,
   type CubeCollectionForm,
-} from "$lib/schemas/cubeCollection";
-import { getZodErrorMessage } from "$lib/utils/getZodErrorMessage";
-import { trackEvent } from "$lib/utils/umami";
+} from "#lib/schemas/cubeCollection.ts";
+import { getZodErrorMessage } from "#lib/utils/getZodErrorMessage.ts";
+import { trackEvent } from "#lib/utils/umami.ts";
 
 export async function saveCubeInCollection(
   cubeID: number,
@@ -35,14 +35,14 @@ export async function saveCubeInCollection(
     );
   }
 
-  let data: { error?: string } | undefined;
-  try {
-    data = (await response.json()) as { error?: string };
-  } catch {
-    // An error response is allowed not to have a JSON body.
-  }
-
   if (!response.ok) {
+    let data: { error?: string } | undefined;
+    try {
+      data = (await response.json()) as { error?: string };
+    } catch {
+      // An error response is allowed not to have a JSON body.
+    }
+
     throw new Error(data?.error ?? "Unable to add the cube. Please try again.");
   }
 
@@ -76,14 +76,14 @@ export async function deleteCubeFromCollection(
     );
   }
 
-  let data: { error?: string } | undefined;
-  try {
-    data = (await response.json()) as { error?: string };
-  } catch {
-    // An error response is allowed not to have a JSON body.
-  }
-
   if (!response.ok) {
+    let data: { error?: string } | undefined;
+    try {
+      data = (await response.json()) as { error?: string };
+    } catch {
+      // An error response is allowed not to have a JSON body.
+    }
+
     throw new Error(
       data?.error ?? "Unable to delete the cube. Please try again.",
     );

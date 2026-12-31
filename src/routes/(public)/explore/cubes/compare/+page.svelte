@@ -1,8 +1,8 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import type { Tables } from "$lib/types/database.types.js";
-  import SearchValues from "$lib/components/ui/SearchValues.svelte";
-  import { formatPartialDate } from "$lib/utils/formatPartialDate.js";
+  import type { Tables } from "#lib/types/database.types.js";
+  import SearchValues from "#lib/components/ui/SearchValues.svelte";
+  import { formatPartialDate } from "#lib/utils/formatPartialDate.js";
 
   type DetailedCubeModelsKeys = keyof Tables<"v_detailed_cube_models">;
 
@@ -124,7 +124,8 @@
           onclick={swapSelections}
           disabled={!cube1Value && !cube2Value}
         >
-          <i class="fa-solid fa-right-left mr-2"></i> Swap
+          <i class="fa-solid fa-right-left mr-2"></i>
+          Swap
         </button>
         <button
           class="btn btn-ghost btn-xs"

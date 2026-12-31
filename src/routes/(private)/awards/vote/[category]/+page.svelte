@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { invalidateAll } from "$app/navigation";
+  import { refreshAll } from "$app/navigation";
   import { resolve } from "$app/paths";
-  import { submitAwardsVote } from "$lib/api/awards.js";
-  import CubeCardSkeleton from "$lib/components/cube/CubeCardSkeleton.svelte";
-  import AwardsCountdown from "$lib/components/misc/AwardsCountdown.svelte";
-  import { getEventPhase } from "$lib/utils/eventPhase.js";
+  import { submitAwardsVote } from "#lib/api/awards.js";
+  import CubeCardSkeleton from "#lib/components/cube/CubeCardSkeleton.svelte";
+  import AwardsCountdown from "#lib/components/misc/AwardsCountdown.svelte";
+  import { getEventPhase } from "#lib/utils/eventPhase.js";
 
   import { untrack } from "svelte";
 
@@ -32,7 +32,7 @@
 
       voted = true;
       showConfetti = true;
-      await invalidateAll();
+      await refreshAll();
     } catch (error) {
       voteError =
         error instanceof Error
@@ -159,7 +159,7 @@
               </p>
               <a
                 class="btn btn-primary"
-                href={resolve("/awards/vote")}
+                href={resolve("awards/vote")}
                 data-umami-event="awards-categories-click"
                 data-umami-event-source="empty-ballot"
               >

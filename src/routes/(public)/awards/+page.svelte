@@ -2,11 +2,11 @@
   import { resolve } from "$app/paths";
   import { onMount } from "svelte";
   import NumberFlow from "@number-flow/svelte";
-  import type { Tables } from "$lib/types/database.types.js";
-  import YoutubeVideoCard from "$lib/components/misc/YoutubeVideoCard.svelte";
-  import { formatDate } from "$lib/utils/formatDate.js";
-  import { millisecondsToTime } from "$lib/utils/time.js";
-  import { getEventPhase } from "$lib/utils/eventPhase.js";
+  import type { Tables } from "#lib/types/database.types.js";
+  import YoutubeVideoCard from "#lib/components/misc/YoutubeVideoCard.svelte";
+  import { formatDate } from "#lib/utils/formatDate.js";
+  import { millisecondsToTime } from "#lib/utils/time.js";
+  import { getEventPhase } from "#lib/utils/eventPhase.js";
 
   const { data } = $props();
   const { currentEvent, previousEvents, logoDesigner } = $derived(data);
@@ -139,7 +139,8 @@
                 class="link link-hover"
               >
                 {logoDesigner.display_name}
-              </a>.
+              </a>
+              .
             </p>
           {/if}
         </div>
@@ -158,7 +159,7 @@
         <div class="mt-8 flex flex-wrap justify-start gap-3">
           {#if eventPhase === "live"}
             <a
-              href={resolve("/awards/vote")}
+              href={resolve("awards/vote")}
               class="btn btn-primary btn-lg"
               data-umami-event="awards-vote-click"
               data-umami-event-year={currentEvent?.year}
@@ -168,7 +169,7 @@
             </a>
           {:else if eventPhase === "past" && currentEvent}
             <a
-              href={resolve(`/awards/${currentEvent.year}`)}
+              href={resolve(`awards/${currentEvent.year}`)}
               data-umami-event="awards-results-click"
               data-umami-event-year={currentEvent.year}
               data-umami-event-source="hero"
@@ -290,7 +291,7 @@
         {#each previousEvents as event (event.id)}
           <a
             class="group relative overflow-hidden rounded-2xl border border-base-200/70 bg-base-200/70 p-6 shadow-sm transition hover:border-primary/60 hover:shadow-lg"
-            href={resolve(`/awards/${event.year}`)}
+            href={resolve(`awards/${event.year}`)}
             data-umami-event="awards-results-click"
             data-umami-event-year={event.year}
             data-umami-event-source="archive"

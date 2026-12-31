@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ExplorePage from "$lib/components/explore/ExplorePage.svelte";
-  import CubeCard from "$lib/components/cube/CubeCard.svelte";
+  import ExplorePage from "#lib/components/explore/ExplorePage.svelte";
+  import CubeCard from "#lib/components/cube/CubeCard.svelte";
   import { resolve } from "$app/paths";
   import {
     createParser,
@@ -8,9 +8,9 @@
     parseAsInteger,
     parseAsStringLiteral,
   } from "nuqs-svelte";
-  import TriStateCheckbox from "$lib/components/explore/TriStateCheckbox.svelte";
-  import ExploreHeader from "$lib/components/explore/ExploreHeader.svelte";
-  import { trackEvent } from "$lib/utils/umami";
+  import TriStateCheckbox from "#lib/components/explore/TriStateCheckbox.svelte";
+  import ExploreHeader from "#lib/components/explore/ExploreHeader.svelte";
+  import { trackEvent } from "#lib/utils/umami.ts";
 
   const SORT_FIELDS = ["name", "rating", "owners", "date", "price"] as const;
 
@@ -208,11 +208,12 @@
   {/snippet}
   {#snippet action()}
     <a
-      href={resolve("/explore/cubes/compare")}
+      href={resolve("explore/cubes/compare")}
       class="btn bg-primary text-primary-content"
     >
       <i class="fa-solid fa-code-compare sm:mr-2"></i>
-      Compare <span class="hidden sm:block">Cubes</span>
+      Compare
+      <span class="hidden sm:block">Cubes</span>
     </a>
   {/snippet}
   {#snippet filterContent(params)}
@@ -282,7 +283,7 @@
     />
   {/snippet}
   {#snippet noResultsAction()}
-    <a href={resolve("/submit/cube")} class="btn btn-primary flex items-center">
+    <a href={resolve("submit/cube")} class="btn btn-primary flex items-center">
       <i class="fa-solid fa-plus mr-2"></i>
       Submit a New Cube
     </a>

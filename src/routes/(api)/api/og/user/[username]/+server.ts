@@ -319,7 +319,7 @@ export const GET = async ({ params, locals }) => {
                 gap: "16px",
                 flexWrap: "wrap",
                 justifyContent: "center",
-                maxWidth: "980px",
+                maxWidth: "1470px",
               },
               children: [
                 metricBlock(

@@ -88,15 +88,7 @@ export type Database = MergeDeep<
         v_achievement_rarity: {
           Row: DatabaseGenerated["public"]["Tables"]["achievements"]["Row"];
         };
-        v_user_stats: {
-          Row: {
-            cubes_per_brand: Record<string, number> | null;
-            cubes_per_store: Record<string, number> | null;
-            cubes_over_time: Record<string, number> | null;
-            cubes_per_type: Record<string, number> | null;
-            cubes_per_condition: Record<string, number> | null;
-          };
-        };
+
         v_detailed_user_cube_reviews: {
           Row: Omit<
             DatabaseGenerated["public"]["Tables"]["user_cube_reviews"]["Row"],
@@ -144,7 +136,21 @@ export type Database = MergeDeep<
       };
     };
   }
->;
+> & {
+  public: {
+    Views: {
+      v_user_stats: {
+        Row: {
+          cubes_per_brand: Record<string, number> | null;
+          cubes_per_store: Record<string, number> | null;
+          cubes_over_time: Record<string, number> | null;
+          cubes_per_type: Record<string, number> | null;
+          cubes_per_condition: Record<string, number> | null;
+        };
+      };
+    };
+  };
+};
 
 type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
 

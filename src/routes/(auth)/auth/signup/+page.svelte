@@ -1,10 +1,10 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { superForm } from "sveltekit-superforms";
-  import { passwordStrength } from "$lib/utils/passwordStrength";
+  import { passwordStrength } from "#lib/utils/passwordStrength.ts";
   import { Turnstile } from "svelte-turnstile";
-  import { PUBLIC_TURNSTILE_SITE_KEY } from "$env/static/public";
-  import ExternalAuthProviders from "$lib/components/layout/ExternalAuthProviders.svelte";
+  import { PUBLIC_TURNSTILE_SITE_KEY } from "$app/env/public";
+  import ExternalAuthProviders from "#lib/components/layout/ExternalAuthProviders.svelte";
   import { untrack } from "svelte";
 
   let { data } = $props();
@@ -119,7 +119,9 @@
                   class="sr-only peer"
                 />
                 <i class="fa-solid fa-eye swap-off ml-2 cursor-pointer"></i>
-                <i class="fa-solid fa-eye-slash swap-on ml-2 cursor-pointer"
+
+                <i
+                  class="fa-solid fa-eye-slash swap-on ml-2 cursor-pointer"
                 ></i>
               </label>
             </div>
@@ -178,16 +180,20 @@
             <div class="text-sm select-none">
               I accept the
               <a
-                href={resolve("/tos")}
+                href={resolve("tos")}
                 target="_blank"
-                class="link link-primary">Terms of Service</a
+                class="link link-primary"
               >
+                Terms of Service
+              </a>
               and
               <a
-                href={resolve("/privacy")}
+                href={resolve("privacy")}
                 target="_blank"
-                class="link link-primary">Privacy Policy</a
+                class="link link-primary"
               >
+                Privacy Policy
+              </a>
             </div>
           </div>
           {#if $accountMessage}
@@ -229,7 +235,8 @@
 
         <p class="text-sm text-center mt-6">
           Already have an account?
-          <a href={resolve("/auth/login")} class="link link-primary link-hover">
+
+          <a href={resolve("auth/login")} class="link link-primary link-hover">
             Log in
           </a>
         </p>

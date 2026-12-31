@@ -2,8 +2,8 @@
   import { resolve } from "$app/paths";
   import { Turnstile } from "svelte-turnstile";
   import { superForm } from "sveltekit-superforms";
-  import { PUBLIC_TURNSTILE_SITE_KEY } from "$env/static/public";
-  import ExternalAuthProviders from "$lib/components/layout/ExternalAuthProviders.svelte";
+  import { PUBLIC_TURNSTILE_SITE_KEY } from "$app/env/public";
+  import ExternalAuthProviders from "#lib/components/layout/ExternalAuthProviders.svelte";
   import { untrack } from "svelte";
 
   const { data } = $props();
@@ -172,7 +172,7 @@
     <p class="text-sm text-center text-gray-500 mt-6">
       Don't have an account?
       <a
-        href={resolve("/auth/signup")}
+        href={resolve("auth/signup")}
         class="link link-primary link-hover ml-1"
       >
         Sign Up

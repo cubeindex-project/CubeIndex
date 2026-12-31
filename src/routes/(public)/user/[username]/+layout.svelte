@@ -1,13 +1,14 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import RoleBadge from "$lib/components/user/RoleBadge.svelte";
-  import Report from "$lib/components/report/Report.svelte";
-  import { formatDate } from "$lib/utils/formatDate.js";
+  import type { ResolvedPathname } from "$app/types";
+  import RoleBadge from "#lib/components/user/RoleBadge.svelte";
+  import Report from "#lib/components/report/Report.svelte";
+  import { formatDate } from "#lib/utils/formatDate.js";
   import { page } from "$app/state";
-  import Avatar from "$lib/components/user/Avatar.svelte";
-  import ShareButton from "$lib/components/misc/ShareButton.svelte";
-  import FollowButton from "$lib/components/misc/FollowButton.svelte";
-  import UserBanner from "$lib/components/user/UserBanner.svelte";
+  import Avatar from "#lib/components/user/Avatar.svelte";
+  import ShareButton from "#lib/components/misc/ShareButton.svelte";
+  import FollowButton from "#lib/components/misc/FollowButton.svelte";
+  import UserBanner from "#lib/components/user/UserBanner.svelte";
 
   type ProfileTabsTitle =
     | "Collection"
@@ -183,33 +184,27 @@
 
             <div class="flex flex-wrap gap-1 items-center">
               <a
-                href={resolve(
-                  "/(public)/user/[username]/social?tab=followers",
-                  {
-                    username: profile.username ?? "",
-                  },
-                )}
+                href={`${resolve("/(public)/user/[username]/social", {
+                  username: profile.username ?? "",
+                })}?tab=followers` as ResolvedPathname}
               >
                 <i class="fa-solid fa-users text-xs opacity-70"></i>
                 <span class="text-sm">
                   {stats.followersCount}
-                  <span class="opacity-70"> followers </span>
+                  <span class="opacity-70">followers</span>
                 </span>
               </a>
 
               <span class="mx-1 opacity-60" aria-hidden="true">•</span>
 
               <a
-                href={resolve(
-                  "/(public)/user/[username]/social?tab=following",
-                  {
-                    username: profile.username ?? "",
-                  },
-                )}
+                href={`${resolve("/(public)/user/[username]/social", {
+                  username: profile.username ?? "",
+                })}?tab=following` as ResolvedPathname}
               >
                 <span class="text-sm">
                   {stats.followingCount}
-                  <span class="opacity-70"> following </span>
+                  <span class="opacity-70">following</span>
                 </span>
               </a>
             </div>
@@ -243,7 +238,7 @@
               </div>
               {#if user?.id === profile.user_id}
                 <a
-                  href={resolve("/user/settings")}
+                  href={resolve("user/settings")}
                   class="flex items-center gap-2 p-2 btn btn-ghost"
                   aria-label="User Settings"
                   title="User Settings"
@@ -303,21 +298,21 @@
     >
       {#each tabs as tab, index (index)}
         <a
-          href={resolve(`/user/${profile.username}${tab.link}`)}
+          href={resolve(`user/${profile.username}${tab.link}`)}
           class="hover:text-primary border-0 {activeTab === tab.title
             ? 'border-b-4'
             : ''} border-primary"
           onclick={() => {
             activeTab = tab.title;
           }}
-          data-sveltekit-noscroll
+          data-sveltekit-reset="false"
         >
           {tab.title}
         </a>
       {/each}
       <!-- {#if user?.id === profile.user_id}
         <a
-          href={resolve("/user/submissions")}
+          href={resolve("user/submissions")}
           class="hover:text-primary border-0 {activeTab === 'Submissions'
             ? 'border-b-4'
             : ''} border-primary"

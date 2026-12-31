@@ -51,6 +51,7 @@ export type Database = {
           slug: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           approved?: boolean;
           brand?: string | null;
@@ -106,6 +107,7 @@ export type Database = {
           unlockable: boolean;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           category?:
             Database["public"]["Enums"]["achievements_categories"] | null;
@@ -172,6 +174,7 @@ export type Database = {
           name: string;
           slug: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           description: string;
@@ -207,6 +210,7 @@ export type Database = {
           title: string;
           year: number;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           end_at: string;
@@ -232,6 +236,7 @@ export type Database = {
           cube_id: number;
           id: number;
         };
+        ComputedFields: never;
         Insert: {
           category_id: number;
           created_at?: string;
@@ -283,6 +288,7 @@ export type Database = {
           user_id: string;
           voted_at: string;
         };
+        ComputedFields: never;
         Insert: {
           category_id: number;
           id?: number;
@@ -363,6 +369,7 @@ export type Database = {
           id: number;
           name: string;
         };
+        ComputedFields: never;
         Insert: {
           added_by_id?: string;
           created_at?: string;
@@ -399,6 +406,7 @@ export type Database = {
           id: number;
           label: string;
         };
+        ComputedFields: never;
         Insert: {
           code: string;
           created_at?: string;
@@ -439,6 +447,7 @@ export type Database = {
           version_type: Database["public"]["Enums"]["cube_version_type"];
           weight: number | null;
         };
+        ComputedFields: never;
         Insert: {
           brand_id: number;
           created_at?: string;
@@ -567,6 +576,7 @@ export type Database = {
           url: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           error_message?: string | null;
@@ -612,6 +622,7 @@ export type Database = {
           id: number;
           name: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: number;
@@ -631,6 +642,7 @@ export type Database = {
           feature_id: number;
           id: number;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           cube_submission_id: number;
@@ -686,6 +698,7 @@ export type Database = {
           version_type: Database["public"]["Enums"]["cube_version_type"];
           weight: number | null;
         };
+        ComputedFields: never;
         Insert: {
           brand_id?: number | null;
           created_at?: string;
@@ -804,6 +817,7 @@ export type Database = {
           popularity: number;
           shape_family: string;
         };
+        ComputedFields: never;
         Insert: {
           added_by_id?: string | null;
           created_at?: string;
@@ -847,6 +861,7 @@ export type Database = {
           url: string;
           vendor_id: number;
         };
+        ComputedFields: never;
         Insert: {
           available: boolean;
           created_at?: string;
@@ -902,6 +917,7 @@ export type Database = {
           url: string;
           vendor_id: number;
         };
+        ComputedFields: never;
         Insert: {
           available?: boolean;
           created_at?: string;
@@ -967,6 +983,7 @@ export type Database = {
           url: string;
           vendor_id: number;
         };
+        ComputedFields: never;
         Insert: {
           available?: boolean;
           created_at?: string;
@@ -1023,6 +1040,7 @@ export type Database = {
           feature: string;
           id: number;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           cube?: string;
@@ -1066,6 +1084,7 @@ export type Database = {
           rating_id: number;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: number;
@@ -1109,6 +1128,7 @@ export type Database = {
           review_id: number;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: number;
@@ -1163,6 +1183,7 @@ export type Database = {
           published_by_id: string | null;
           user_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           icon?: string | null;
@@ -1232,6 +1253,7 @@ export type Database = {
           username: string;
           verified: boolean;
         };
+        ComputedFields: never;
         Insert: {
           banner?: string | null;
           beta_flags?: NonNullable<Json>;
@@ -1281,6 +1303,7 @@ export type Database = {
           resolved_by: string | null;
           title: string;
         };
+        ComputedFields: never;
         Insert: {
           comment?: string | null;
           created_at?: string;
@@ -1346,6 +1369,7 @@ export type Database = {
           staff_id: string;
           target_table: string;
         };
+        ComputedFields: never;
         Insert: {
           action: Database["public"]["Enums"]["staff_actions"];
           created_at?: string;
@@ -1394,6 +1418,7 @@ export type Database = {
           submitter_note: string | null;
           type: Database["public"]["Enums"]["submission_type"];
         };
+        ComputedFields: never;
         Insert: {
           id?: number;
           operation: Database["public"]["Enums"]["submission_operation"];
@@ -1456,6 +1481,7 @@ export type Database = {
           awarded_by_id: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           achievement_slug: string;
           awarded_at?: string;
@@ -1523,6 +1549,7 @@ export type Database = {
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           comment?: string | null;
           created_at?: string;
@@ -1583,6 +1610,7 @@ export type Database = {
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           cube: string;
@@ -1642,6 +1670,7 @@ export type Database = {
           label: string;
           slug: string;
         };
+        ComputedFields: never;
         Insert: {
           active?: boolean;
           created_at?: string;
@@ -1665,6 +1694,7 @@ export type Database = {
           rating: number;
           review_id: number;
         };
+        ComputedFields: never;
         Insert: {
           category_id: number;
           created_at?: string;
@@ -1718,6 +1748,7 @@ export type Database = {
           status: Database["public"]["Enums"]["user_cube_status"];
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           acquired_at?: string | null;
           best_time_ms?: number | null;
@@ -1802,6 +1833,7 @@ export type Database = {
           following_id: string;
           id: number;
         };
+        ComputedFields: never;
         Insert: {
           followed_at?: string;
           follower_id?: string;
@@ -1851,6 +1883,7 @@ export type Database = {
           read: boolean;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           notification_id: number;
           read?: boolean;
@@ -1900,6 +1933,7 @@ export type Database = {
           other_text: string | null;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           discovered_via: string;
           id?: number;
@@ -1947,6 +1981,7 @@ export type Database = {
           updated_at: string;
           verified: boolean;
         };
+        ComputedFields: never;
         Insert: {
           base_url: string;
           country_iso: string;
@@ -1985,32 +2020,34 @@ export type Database = {
         Row: {
           category:
             Database["public"]["Enums"]["achievements_categories"] | null;
-          created_at: string | null;
-          description: string | null;
-          hidden: boolean | null;
-          holders_count: number | null;
-          icon: string | null;
-          id: number | null;
-          name: string | null;
+          created_at: string;
+          description: string;
+          hidden: boolean;
+          holders_count: number;
+          icon: string;
+          id: number;
+          name: string;
           rarity: string | null;
           rarity_percent: number | null;
-          slug: string | null;
+          slug: string;
           title: string | null;
-          unlock_method: string | null;
-          unlockable: boolean | null;
+          unlock_method: string;
+          unlockable: boolean;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       v_detailed_awards_category: {
         Row: {
-          created_at: string | null;
-          description: string | null;
-          event_id: number | null;
-          id: number | null;
-          name: string | null;
-          slug: string | null;
-          total_votes: number | null;
+          created_at: string;
+          description: string;
+          event_id: number;
+          id: number;
+          name: string;
+          slug: string;
+          total_votes: number;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: "awards_category_event_id_fkey";
@@ -2023,15 +2060,16 @@ export type Database = {
       };
       v_detailed_awards_nominee: {
         Row: {
-          category_id: number | null;
-          created_at: string | null;
-          cube_id: number | null;
+          category_id: number;
+          created_at: string;
+          cube_id: number;
           event_id: number | null;
-          id: number | null;
+          id: number;
           rank: number | null;
-          vote_count: number | null;
+          vote_count: number;
           winner: boolean | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: "awards_category_event_id_fkey";
@@ -2075,17 +2113,17 @@ export type Database = {
           avg_price: number | null;
           ball_core: boolean | null;
           brand: string | null;
-          brand_id: number | null;
-          created_at: string | null;
-          discontinued: boolean | null;
-          id: number | null;
+          brand_id: number;
+          created_at: string;
+          discontinued: boolean;
+          id: number;
           image_source: string | null;
-          image_url: string | null;
+          image_url: string;
           low_price: number | null;
           maglev: boolean | null;
           magnetic: boolean | null;
           modded: boolean | null;
-          name: string | null;
+          name: string;
           owned_count: number | null;
           previously_owned_count: number | null;
           rating: number | null;
@@ -2097,22 +2135,23 @@ export type Database = {
           series: string | null;
           series_id: number | null;
           size: string | null;
-          slug: string | null;
+          slug: string;
           smart: boolean | null;
           stickered: boolean | null;
-          sub_type: Database["public"]["Enums"]["cubes_subtypes"] | null;
-          submitted_by_id: string | null;
+          sub_type: Database["public"]["Enums"]["cubes_subtypes"];
+          submitted_by_id: string;
           surface_finish:
             Database["public"]["Enums"]["cube_surface_finish"] | null;
           type: string | null;
-          type_id: number | null;
-          updated_at: string | null;
-          version_type: Database["public"]["Enums"]["cube_version_type"] | null;
+          type_id: number;
+          updated_at: string;
+          version_type: Database["public"]["Enums"]["cube_version_type"];
           wca_legal: boolean | null;
           weight: number | null;
           wishlist_count: number | null;
           year: number | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: "cube_models_brand_id_fkey";
@@ -2169,41 +2208,43 @@ export type Database = {
         Row: {
           banner: string | null;
           bio: string | null;
-          certified: boolean | null;
-          created_at: string | null;
-          cube_reviews_count: number | null;
-          display_name: string | null;
-          id: number | null;
-          onboarded: boolean | null;
-          private: boolean | null;
+          certified: boolean;
+          created_at: string;
+          cube_reviews_count: number;
+          display_name: string;
+          id: number;
+          onboarded: boolean;
+          private: boolean;
           profile_picture: string | null;
-          role: Database["public"]["Enums"]["users_roles"] | null;
+          role: Database["public"]["Enums"]["users_roles"];
           socials: Json | null;
-          user_achievements_count: number | null;
-          user_avg_rating_count: number | null;
-          user_cube_ratings_count: number | null;
-          user_cubes_count: number | null;
-          user_follower_count: number | null;
-          user_following_count: number | null;
-          user_id: string | null;
-          username: string | null;
-          verified: boolean | null;
+          user_achievements_count: number;
+          user_avg_rating_count: number;
+          user_cube_ratings_count: number;
+          user_cubes_count: number;
+          user_follower_count: number;
+          user_following_count: number;
+          user_id: string;
+          username: string;
+          verified: boolean;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       v_detailed_user_cube_reviews: {
         Row: {
-          created_at: string | null;
-          cube: string | null;
-          helpful_count: number | null;
-          id: number | null;
-          ratings: Json | null;
-          review: string | null;
-          status: Database["public"]["Enums"]["cube_review_status"] | null;
-          title: string | null;
-          updated_at: string | null;
-          user_id: string | null;
+          created_at: string;
+          cube: string;
+          helpful_count: number;
+          id: number;
+          ratings: NonNullable<Json>;
+          review: string;
+          status: Database["public"]["Enums"]["cube_review_status"];
+          title: string;
+          updated_at: string;
+          user_id: string;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: "user_cube_reviews_cube_fkey";
@@ -2237,19 +2278,20 @@ export type Database = {
       };
       v_detailed_vendors: {
         Row: {
-          base_url: string | null;
+          base_url: string;
           buyer_count: number | null;
-          country_iso: string | null;
-          created_at: string | null;
-          currency: string | null;
-          id: number | null;
+          country_iso: string;
+          created_at: string;
+          currency: string;
+          id: number;
           logo_url: string | null;
-          name: string | null;
-          slug: string | null;
-          sponsored: boolean | null;
-          updated_at: string | null;
-          verified: boolean | null;
+          name: string;
+          slug: string;
+          sponsored: boolean;
+          updated_at: string;
+          verified: boolean;
         };
+        ComputedFields: never;
         Insert: {
           base_url?: string | null;
           buyer_count?: never;
@@ -2282,16 +2324,17 @@ export type Database = {
       };
       v_notifications_for_user: {
         Row: {
-          created_at: string | null;
+          created_at: string;
           icon: string | null;
-          id: number | null;
+          id: number;
           link: string | null;
           link_text: string | null;
-          message: string | null;
+          message: string;
           published_by_id: string | null;
-          read: boolean | null;
+          read: boolean;
           user_id: string | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: "announcement_published_by_id_fkey";
@@ -2325,11 +2368,12 @@ export type Database = {
       };
       v_price_history: {
         Row: {
-          cube_id: number | null;
+          cube_id: number;
           price_history: Json | null;
-          vendor_id: number | null;
-          vendor_name: string | null;
+          vendor_id: number;
+          vendor_name: string;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: "cube_vendor_links_snapshot_cube_id_fkey";
@@ -2364,7 +2408,7 @@ export type Database = {
       v_user_stats: {
         Row: {
           collection_value: number | null;
-          cube_count: number | null;
+          cube_count: number;
           cubes_over_time: Json | null;
           cubes_per_brand: Json | null;
           cubes_per_condition: Json | null;
@@ -2372,8 +2416,9 @@ export type Database = {
           cubes_per_type: Json | null;
           rating_avg: number | null;
           rating_count: number | null;
-          user_id: string | null;
+          user_id: string;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: "user_cubes_user_id_fkey";

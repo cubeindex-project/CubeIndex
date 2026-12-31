@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import Modal from "$lib/components/ui/Modal.svelte";
+  import Modal from "#lib/components/ui/Modal.svelte";
 
   interface Props {
     open: boolean;
@@ -23,7 +23,7 @@
       Cancel
     </button>
 
-    <a href={resolve("/auth/logout")} class="btn btn-error flex-1 sm:flex-none">
+    <a href={resolve("auth/logout")} class="btn btn-error flex-1 sm:flex-none">
       Sign Out
     </a>
   </div>

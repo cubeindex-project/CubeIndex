@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Modal from "$lib/components/ui/Modal.svelte";
-  import { fetchCubeDetailsAutofill } from "$lib/api/autofill";
+  import Modal from "#lib/components/ui/Modal.svelte";
+  import { fetchCubeDetailsAutofill } from "#lib/api/autofill.ts";
   import type {
     AutofillState,
     CubeDetailsAutofillResult,
-  } from "$lib/types/autofill.types";
+  } from "#lib/types/autofill.types.ts";
 
   interface Props {
     open: boolean;
@@ -85,7 +85,7 @@
       {#if autofill.success}
         <div class="alert alert-success text-sm">
           <i class="fa-solid fa-bolt"></i>
-          <span> Link processed. </span>
+          <span>Link processed.</span>
         </div>
       {:else if autofill.errorMessage}
         <div class="alert alert-error text-sm">

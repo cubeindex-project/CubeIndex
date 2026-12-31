@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import { formatDate } from "$lib/utils/formatDate.js";
-  import Avatar from "$lib/components/user/Avatar.svelte";
+  import { formatDate } from "#lib/utils/formatDate.js";
+  import Avatar from "#lib/components/user/Avatar.svelte";
 
   const { data } = $props();
 
@@ -45,14 +45,16 @@
       <div class="card-body">
         <div class="flex items-center justify-between gap-2">
           <h2 class="card-title">Recent Submissions</h2>
-          <a class="btn btn-xs" href={resolve("/user/submissions")}>View all</a>
+
+          <a class="btn btn-xs" href={resolve("user/submissions")}>View all</a>
         </div>
         {#if recent.cubeSubmissions.length === 0}
           <div class="text-sm opacity-70">
             Share cubes that are missing from the catalog and track their status
-            from here. <a class="link" href={resolve("/(private)/submit/cube")}
-              >Submit a cube</a
-            > to get started.
+            from here. <a class="link" href={resolve("/(private)/submit/cube")}>
+              Submit a cube
+            </a>
+            to get started.
           </div>
         {:else}
           <ul class="divide-y divide-base-300">

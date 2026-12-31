@@ -1,9 +1,9 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import ExplorePage from "$lib/components/explore/ExplorePage.svelte";
-  import UserExploreHeader from "$lib/components/explore/UserExploreHeader.svelte";
-  import FollowButton from "$lib/components/misc/FollowButton.svelte";
-  import Avatar from "$lib/components/user/Avatar.svelte";
+  import ExplorePage from "#lib/components/explore/ExplorePage.svelte";
+  import UserExploreHeader from "#lib/components/explore/UserExploreHeader.svelte";
+  import FollowButton from "#lib/components/misc/FollowButton.svelte";
+  import Avatar from "#lib/components/user/Avatar.svelte";
   import {
     parseAsInteger,
     parseAsString,
@@ -148,7 +148,7 @@
   {/snippet}
   {#snippet noResultsAction()}
     {#if total === 0 && isFollowingTab && profile.user_id === user?.id}
-      <a href={resolve("/explore/users")} class="btn btn-primary">
+      <a href={resolve("explore/users")} class="btn btn-primary">
         Find users to follow
       </a>
     {:else if total === 0 && !isFollowingTab && profile.user_id !== user?.id}

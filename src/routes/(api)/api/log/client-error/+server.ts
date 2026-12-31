@@ -1,6 +1,5 @@
-import { json } from "@sveltejs/kit";
-import { clientErrorSchema } from "$lib/schemas/clientError";
-import { getZodErrorMessage } from "$lib/utils/getZodErrorMessage";
+import { clientErrorSchema } from "#lib/schemas/clientError.ts";
+import { getZodErrorMessage } from "#lib/utils/getZodErrorMessage.ts";
 import type { RequestHandler } from "./$types";
 
 export const POST: RequestHandler = async ({ request, locals: { log } }) => {
@@ -8,12 +7,15 @@ export const POST: RequestHandler = async ({ request, locals: { log } }) => {
   try {
     body = await request.json();
   } catch {
-    return json({ error: "Request body must be valid JSON." }, { status: 400 });
+    return Response.json(
+      { error: "Request body must be valid JSON." },
+      { status: 400 },
+    );
   }
 
   const parsedPayload = clientErrorSchema.safeParse(body);
   if (!parsedPayload.success) {
-    return json(
+    return Response.json(
       { error: getZodErrorMessage(parsedPayload.error) },
       { status: 400 },
     );

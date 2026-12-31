@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import type { Tables } from "$lib/types/database.types";
+  import type { Tables } from "#lib/types/database.types.ts";
   import MissingSubmissionValue from "./MissingSubmissionValue.svelte";
   import SubmissionReview from "./SubmissionReview.svelte";
 
@@ -234,8 +234,10 @@
                       class="link"
                       href={link.url}
                       target="_blank"
-                      rel="noreferrer external">Open</a
+                      rel="noreferrer external"
                     >
+                      Open
+                    </a>
                   </td>
                 </tr>
               {/each}

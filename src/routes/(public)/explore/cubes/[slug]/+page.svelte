@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
-  import MissingValue from "$lib/components/ui/MissingValue.svelte";
-  import { formatDate } from "$lib/utils/formatDate.js";
+  import MissingValue from "#lib/components/ui/MissingValue.svelte";
+  import { formatDate } from "#lib/utils/formatDate.js";
 
   let { data } = $props();
   let { cube, submitter } = $derived(data);
@@ -43,7 +43,8 @@
       <span>
         Some data is missing: <span class="font-bold">
           {missingFields.join(", ")}
-        </span>. If you know these values, please create a report.
+        </span>
+        . If you know these values, please create a report.
       </span>
     </div>
   {/if}
